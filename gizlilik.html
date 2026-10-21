@@ -75,7 +75,7 @@
     <a class="ana-sayfa" href="./"><img src="img/zeky-logo.webp" width="454" height="192" alt="ZEKY ana sayfa"></a>
     <div class="etiket">ZEKY – Okul Yönetim Sistemi</div>
     <h1>Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
-    <div class="tarih">Yürürlük tarihi: 28 Eylül 2026 · Son güncelleme: 15 Ekim 2026</div>
+    <div class="tarih">Yürürlük tarihi: 28 Eylül 2026 · Son güncelleme: 21 Ekim 2026</div>
   </div>
 </header>
 
@@ -116,7 +116,7 @@
 
   <section id="kapsam">
     <h2>2. Kapsam</h2>
-    <p>Bu politika ZEKY Android uygulamasını, uygulamanın bağlı olduğu okul yönetim altyapısını ve uygulama üzerinden sunulan veli, personel ve yönetim işlevlerini kapsar.</p>
+    <p>Bu politika ZEKY'nin Android ve iOS uygulamalarını, uygulamaların bağlı olduğu okul yönetim altyapısını ve uygulamalar üzerinden sunulan veli, personel ve yönetim işlevlerini kapsar. Kullanılabilir özellikler, kullanıcının rolüne ve okulun etkinleştirdiği modüllere göre değişir.</p>
     <p>Uygulamanın doğrudan kullanıcıları yetişkinlerdir: veliler, okul çalışanları ve yetkili yöneticiler. Çocuklar için kullanıcı hesabı oluşturulması veya çocukların uygulamayı bağımsız olarak kullanması amaçlanmamaktadır.</p>
   </section>
 
@@ -156,9 +156,11 @@
 
     <h3>Teknik ve güvenlik verileri</h3>
     <ul>
-      <li>Bildirim gönderebilmek için Firebase Cloud Messaging cihaz bildirim belirteci (push token)</li>
+      <li>Oturum açma, hesap güvenliği ve bildirimlerin iletilmesi için kullanıcı kimlikleri, uygulama kurulumuna ait tanımlayıcılar ve Firebase Cloud Messaging cihaz bildirim belirteci (push token)</li>
       <li>Uygulama/cihaz bütünlüğü ve kötüye kullanımı önlemeye yönelik güvenlik doğrulama verileri</li>
       <li>Oturum, hata, güvenlik ve işlem kayıtları gibi hizmetin güvenli şekilde çalışması için gerekli teknik veriler</li>
+      <li>Firebase ve iOS uygulamasındaki Google ML Kit barkod tarama bileşeninin, kullanılan bileşene göre işleyebildiği cihaz modeli, işletim sistemi ve uygulama sürümü, kurulum tanımlayıcıları, özellik kullanım olayları, işlem süresi ve hata kodları gibi teknik ve kullanım verileri</li>
+      <li>Duyuru okundu bilgisi gibi ilgili kullanıcı hesabıyla bağlantılı uygulama içi işlem kayıtları</li>
     </ul>
 
     <p><strong>Reklam amaçlı takip yapılmaz.</strong> ZEKY üçüncü taraf reklam ağı içermez ve kullanıcı verilerini reklam hedefleme amacıyla satmaz veya paylaşmaz.</p>
@@ -175,6 +177,7 @@
       <li>Ödeme planı, tahsilat, ödeme bildirimi, gider ve fatura süreçlerini yürütmek</li>
       <li>Fotoğraf, video ve belge paylaşımı gibi kullanıcı tarafından talep edilen özellikleri sunmak</li>
       <li>Uygulama güvenliğini sağlamak, yetkisiz erişimi ve kötüye kullanımı önlemek</li>
+      <li>Teknik sorunları incelemek, hizmetin kullanımını ve performansını değerlendirmek</li>
       <li>Hukuki yükümlülükleri yerine getirmek ve gerektiğinde hakların tesisi, kullanılması veya korunmasını sağlamak</li>
     </ul>
   </section>
@@ -199,15 +202,17 @@
       <table>
         <tr><th>Alıcı / hizmet sağlayıcı</th><th>Kullanım amacı</th></tr>
         <tr><td>Yetkili okul personeli</td><td>Görev ve rol bazlı olarak eğitim, iletişim, güvenlik, idari ve mali süreçlerin yürütülmesi</td></tr>
-        <tr><td>Google Firebase / Google Cloud hizmetleri</td><td>Kimlik doğrulama, veritabanı, sunucu işlevleri, bildirim, uygulama güvenliği, bütünlük doğrulaması ve büyük video dosyalarının güvenli/resumable depolanması ve sunulması</td></tr>
-        <tr><td>Google Haritalar (Google Maps Platform)</td><td>Velinin "Okul Yolu" özelliğini kullanması halinde, bulunduğu yerden okula tahmini yol süresinin, trafik durumunun ve rota haritasının hesaplanıp gösterilmesi</td></tr>
+        <tr><td>Google Firebase / Google Cloud hizmetleri</td><td>Kimlik doğrulama, veritabanı, sunucu işlevleri, bildirim, uygulama güvenliği, bütünlük doğrulaması, büyük video dosyalarının güvenli/resumable depolanması ve sunulması; kullanılan bileşene göre kurulum, teknik ve kullanım verilerinin işlenmesi</td></tr>
+        <tr><td>Google ML Kit (iOS barkod tarama)</td><td>QR kod tarama işlevi; cihaz ve uygulama bilgileri, kurulum tanımlayıcıları, kullanım olayları, işlem süresi ve hata kodları gibi verilerin hizmetin çalışması ve kullanım/performans değerlendirmesi için işlenmesi</td></tr>
+        <tr><td>Google Haritalar (Google Maps Platform)</td><td>Velinin "Okul Yolu" özelliğini kullanması halinde, bulunduğu yerden okula tahmini yol süresinin, trafik durumunun ve rota haritasının hesaplanıp gösterilmesi; Google’a iletilen konum, IP adresi ve hizmet kullanım bilgilerinin Google’ın ilgili gizlilik politikası ve Maps Platform koşulları kapsamında işlenmesi</td></tr>
         <tr><td>Bunny.net</td><td>Kullanıcıların ve okulun yetkili biçimde yüklediği fotoğraf ve mevcut medya içeriklerinin barındırılması ve sunulması</td></tr>
         <tr><td>Brevo ve ilgili e-posta gönderim altyapısı</td><td>Uygulama ve okul süreçlerine ilişkin e-posta bildirimlerinin gönderilmesi</td></tr>
         <tr><td>Mali müşavir ve yetkili hizmet sağlayıcılar</td><td>Gerekli mali ve idari süreçlerin yürütülmesi</td></tr>
         <tr><td>Yetkili kamu kurum ve kuruluşları</td><td>Kanuni yükümlülük veya usulüne uygun resmi talep bulunması halinde</td></tr>
       </table>
     </div>
-    <p>Kişisel veriler üçüncü taraflara satılmaz veya bağımsız pazarlama/reklam amacıyla kullandırılmaz.</p>
+    <p>Kişisel veriler üçüncü taraflara satılmaz veya bağımsız pazarlama/reklam amacıyla kullandırılmaz. Hizmet sağlayıcıların teknik ve kullanım verilerini işlemesi, ZEKY'nin okul ve aile kayıtlarını reklam amacıyla kullandığı anlamına gelmez.</p>
+    <p>Sağlayıcıların veri uygulamaları hakkında ayrıntılar: <a href="https://firebase.google.com/docs/ios/app-store-data-collection">Firebase iOS veri açıklamaları</a>, <a href="https://developers.google.com/ml-kit/ios-data-disclosure">Google ML Kit iOS veri açıklamaları</a>, <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a> ve <a href="https://cloud.google.com/maps-platform/terms">Google Maps Platform koşulları</a>.</p>
   </section>
 
   <section id="yurtdisi">
@@ -223,12 +228,12 @@
       <table>
         <tr><th>İzin / veri</th><th>Nasıl kullanılır</th></tr>
         <tr><td>Kamera</td><td>Personel giriş-çıkışında QR kod okutmak ve kullanıcının açıkça başlattığı fotoğraf/medya işlemlerini gerçekleştirmek için kullanılır. Kullanıcı bir medya yükleme işlemi başlatmadıkça kamera görüntüsü ZEKY'de kalıcı medya kaydı olarak saklanmaz.</td></tr>
-        <tr><td>Kesin / yaklaşık konum</td><td>Personel QR giriş-çıkış işleminin okul alanında yapıldığını doğrulamak için yalnızca işlem anında alınır. Tam enlem-boylam, doğrulama amacıyla sunucuya iletilebilir; doğrulama sonrasında tam konumun kalıcı personel hareket kaydı olarak tutulması amaçlanmaz. İşlem kaydında okulda olup olmadığı, mesafe ve doğruluk gibi türetilmiş doğrulama bilgileri bulunabilir.<br><br><strong>Okul Yolu (veliler):</strong> Veli, ana sayfadaki "Okul Yolu" özelliğine dokunduğunda bulunduğu yerden okula tahmini yol süresini (araba, yürüyerek, toplu taşıma) hesaplamak için konum o anda alınır. Konum yaklaşık 100 metre hassasiyete yuvarlanır ve yalnızca bu hesap ile rota haritasının gösterilmesi için Google Haritalar hizmetine iletilir; ZEKY sunucularında saklanmaz ve kayıtlara yazılmaz. İzin daha önce verilmişse süre, hafta içi okula geliş ve okuldan alış saatlerine yakın zamanlarda ana sayfa açıldığında kendiliğinden hesaplanabilir. Son hesaplama sonucu yalnızca cihazda kısa süreliğine tutulur.</td></tr>
+        <tr><td>Kesin / yaklaşık konum</td><td>Personel QR giriş-çıkış işleminin okul alanında yapıldığını doğrulamak için yalnızca işlem anında alınır. Tam enlem-boylam, doğrulama amacıyla sunucuya iletilebilir; doğrulama sonrasında tam konumun kalıcı personel hareket kaydı olarak tutulması amaçlanmaz. İşlem kaydında okulda olup olmadığı, mesafe ve doğruluk gibi türetilmiş doğrulama bilgileri bulunabilir.<br><br><strong>Okul Yolu (veliler):</strong> Veli, ana sayfadaki "Okul Yolu" özelliğine dokunduğunda bulunduğu yerden okula tahmini yol süresini (araba, yürüyerek, toplu taşıma) hesaplamak için konum o anda alınır. Konum üç ondalık basamağa (yaklaşık 100 metre hassasiyete) yuvarlanarak yol süresi hesabı ve rota haritasının gösterilmesi için Google Haritalar hizmetine iletilir; ZEKY sunucularında kalıcı saklanmaz ve kayıtlara yazılmaz. Bu konum çözünürlüğü App Store gizlilik beyanında hassas konum olarak belirtilir. İzin daha önce verilmişse süre, hafta içi okula geliş ve okuldan alış saatlerine yakın zamanlarda ana sayfa açıldığında kendiliğinden hesaplanabilir. Son hesaplama sonucu yalnızca cihazda kısa süreliğine tutulur. ZEKY'nin konumu kendi sunucularında kalıcı saklamaması, Google'ın veriyi hiç işlemediği veya saklamadığı anlamına gelmez. Google, kendisine iletilen konum, IP adresi ve hizmet kullanım bilgilerini ilgili gizlilik politikası ve Maps Platform koşulları kapsamında hizmetlerini sağlamak veya geliştirmek için işleyebilir ve saklayabilir.</td></tr>
         <tr><td>Bildirim</td><td>Duyuru, mesaj, güncelleme ve okul süreçlerine ilişkin push bildirimleri göndermek için kullanılır.</td></tr>
         <tr><td>Fotoğraf / dosya seçimi</td><td>Kullanıcının kendisinin seçtiği belge, fiş, fatura, profil fotoğrafı veya eğitim/galeri medyasını yüklemek için kullanılır.</td></tr>
       </table>
     </div>
-    <p>Android tarafından yönetilen izinler ilgili özellik kullanılacağı zaman istenir. İzin verilmemesi halinde yalnızca ilgili özelliğin kullanımı kısıtlanabilir. Konum arka planda sürekli takip amacıyla kullanılmaz.</p>
+    <p>Kamera, fotoğraf veya dosya erişimi, konum ve bildirim izinleri Android veya iOS'un izin mekanizmaları üzerinden yönetilir ve ilgili özelliğin gerektirdiği kapsamda istenir. Kullanıcı cihaz ayarlarından izinlerini değiştirebilir; izin verilmemesi halinde ilgili özelliğin kullanımı kısıtlanabilir. Konum arka planda sürekli takip amacıyla kullanılmaz.</p>
   </section>
 
   <section id="cocuk">
@@ -247,7 +252,7 @@
       <li>Fotoğraf ve videolar, kullanım amacı, ilgili izin/rıza durumu ve okulun kayıt politikası dikkate alınarak tutulur; işleme şartı ortadan kalktığında silinir, yok edilir veya anonim hale getirilir.</li>
       <li>Güvenlik ve teknik kayıtlar, sistem güvenliği, hata incelemesi ve kötüye kullanımın önlenmesi için gerekli makul süre boyunca saklanır.</li>
       <li>Personel QR doğrulamasında kullanılan tam konum bilgisi kalıcı konum geçmişi oluşturmak amacıyla saklanmaz.</li>
-      <li>"Okul Yolu" özelliğinde kullanılan konum sunucuda saklanmaz; yalnızca o anki yol süresi hesabı için kullanılır.</li>
+      <li>"Okul Yolu" özelliğinde kullanılan konum ZEKY sunucularında kalıcı saklanmaz; yol süresi ve rota hizmeti için Google’a iletilir. Google’ın veri işleme ve saklama uygulamaları ilgili gizlilik politikası ve Maps Platform koşullarına tabidir.</li>
     </ul>
     <p>Hesap ve ilişkili verilerin silinmesi için uygulama içindeki hesap silme talebi özelliği kullanılabilir veya <a href="mailto:emrahby@gmail.com">emrahby@gmail.com</a> adresine başvurulabilir.</p>
     <p>Ayrıca web üzerinden <a href="hesap-silme.html">Hesap Silme Talebi ve Bilgilendirme Sayfası</a> kullanılabilir. Silme talebi alındığında, saklanması için hukuki zorunluluk bulunmayan hesap ve ilişkili kişisel veriler silinir veya anonim hale getirilir. Kanunen saklanması gereken kayıtlar ise yalnızca gerekli süre boyunca ve erişimi kısıtlanarak muhafaza edilir.</p>

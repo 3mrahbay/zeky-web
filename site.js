@@ -471,9 +471,12 @@ function baloncukKur() {
     const sol = taraf++ % 2 === 0;
     // Sol: ZEKY'nin üstü, sağ: telefonun sağ kenarı. Baloncuk sahneden taşmaz.
     const bw = dar ? 200 : 235;
-    if (dar) { // telefonda: tek baloncuk, telefonun sağ üstünde, sırayla
-      e.style.left = (sol ? w - bw - 18 : w - bw - 4) + 'px';
-      e.style.bottom = '300px';
+    if (dar) { // telefonda: telefonun tepesinde, bildirim gibi tek tek gelir
+      e.classList.add('bildirim');
+      const tel = $('.tel', sahne);
+      const r = tel.getBoundingClientRect(), s = sahne.getBoundingClientRect();
+      e.style.left = (r.left - s.left + 14) + 'px'; e.style.width = (r.width - 28) + 'px';
+      e.style.top = (r.top - s.top + 40) + 'px';
     } else {
       const alanSol = [Math.max(0, w * .5 - 350), Math.max(0, w * .5 - 230)];
       const alanSag = [w * .5 + 60, w - bw];

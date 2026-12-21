@@ -482,6 +482,7 @@ html.mobil-ic .mobil-dugme,html.mobil-ic .mod-sec-not{display:none}
   .giris-ek{display:none}
   .giris-sahne{min-height:440px;margin-top:14px}
   .giris-sahne .tel{margin-bottom:-150px}
-  .baloncuk{animation-duration:3.3s}
+  .baloncuk.bildirim{max-width:none;animation:bildirim 3.2s ease forwards;border-radius:18px;box-shadow:0 14px 30px -12px rgba(8,68,42,.45)}
   .yol-bas>div:last-child{display:none}
 }
+@keyframes bildirim{0%{opacity:0;transform:translateY(-14px) scale(.96)}12%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}

@@ -9,7 +9,7 @@ const $$ = (s, k = document) => [...k.querySelectorAll(s)];
 const ik = (ad) => `<i data-lucide="${ad}"></i>`;
 const Z = (ad) => `img/zeky/${ad}.webp`;
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const UST = 66; // üst barın yüksekliği: yatay yol bunun altında sabitlenir
+const UST = 76; // üst barın yüksekliği: yatay yol bunun altında sabitlenir
 
 // ── Demo veri ──
 const RENK = ['#4A7C59', '#C44569', '#2E5C8A', '#B8860B', '#6B4FB6', '#C77E20', '#2D7A2D', '#0E7490'];
@@ -193,25 +193,41 @@ const EKRANLAR = [
 ];
 
 // ── Okul yolu durakları (yatay ve dikey aynı listeyi kullanır) ──
+// Akış: evden çıkış (araba) → okul kapısı (puf, ZEKY iner) → okulda bir gün (yürür) →
+// okul zili, okul binasından çıkış (puf, arabaya biner) → eve dönüş yolu → evde akşam.
 const OKUL_SVG = $('#okulSvg')?.content.querySelector('svg')?.innerHTML || '';
+const EV_SVG = `<ellipse cx="140" cy="222" rx="118" ry="7" fill="rgba(23,38,29,.10)"/>
+<path d="M30 216c-2-20 4-34 12-48 8 14 14 28 12 48Z" fill="#3F9A49" stroke="#17261D" stroke-width="3" stroke-linejoin="round"/>
+<rect x="66" y="96" width="148" height="112" rx="4" fill="#FFF6E3" stroke="#17261D" stroke-width="4"/>
+<path d="M48 104 140 34l92 70Z" fill="#E8832A" stroke="#17261D" stroke-width="4" stroke-linejoin="round"/>
+<rect x="182" y="46" width="18" height="34" fill="#C9653A" stroke="#17261D" stroke-width="4"/>
+<rect x="84" y="118" width="34" height="30" rx="3" fill="#F9E5A0" stroke="#17261D" stroke-width="4"/><path d="M101 118v30M84 133h34" stroke="#17261D" stroke-width="3"/>
+<rect x="162" y="118" width="34" height="30" rx="3" fill="#F9E5A0" stroke="#17261D" stroke-width="4"/><path d="M179 118v30M162 133h34" stroke="#17261D" stroke-width="3"/>
+<rect x="122" y="148" width="36" height="60" rx="3" fill="#2F7FA6" stroke="#17261D" stroke-width="4"/><circle cx="150" cy="180" r="2.6" fill="#fff"/>
+<circle cx="140" cy="76" r="9" fill="#fff" stroke="#17261D" stroke-width="3"/>
+<path d="M120 208h40l12 12h-64Z" fill="#E7C98C" stroke="#17261D" stroke-width="3" stroke-linejoin="round"/>`;
+const BINA = {
+  okul: { svg: () => OKUL_SVG, kapi: 204, tabela: 'Okul' },
+  ev: { svg: () => EV_SVG, kapi: 218, tabela: 'Ev' }
+};
 const DURAKLAR = [
-  { yol: 'okul', saat: '07:45', ikon: 'house', ne: 'Sabah, evden çıkmadan', ad: 'Bugün ne giysin?', zeky: 'semsiye', yazi: 'ZEKY okul saatlerinin havasına bakar, ne giyileceğini söyler. Orman günü yağmur varsa yağmurluk ve yedek çorap unutulmaz.', cip: `${ik('cloud-rain')}<b>12°</b> yağmurluk + yedek çorap` },
+  { yol: 'okul', bina: 'ev', saat: '07:45', ne: 'Sabah, evden çıkmadan', ad: 'Bugün ne giysin?', zeky: 'semsiye', yazi: 'ZEKY okul saatlerinin havasına bakar, ne giyileceğini söyler. Orman günü yağmur varsa yağmurluk ve yedek çorap unutulmaz.', cip: `${ik('cloud-rain')}<b>12°</b> yağmurluk + yedek çorap` },
   { yol: 'okul', saat: '08:10', ikon: 'route', ne: 'Yolda', ad: 'Okul Yolu', yazi: 'Bulunduğunuz yerden okula kaç dakika sürer: arabayla, yürüyerek ya da otobüsle, o anki trafikle.', cip: `${ik('car')}<b>20 dk</b> trafik akıcı` },
   { yol: 'okul', saat: '08:35', ikon: 'send', ne: 'Okula yaklaşırken', ad: 'Yola çıktık, geliyoruz', zeky: 'davet', yazi: 'Sabah "yola çıktık" dersiniz; danışma sizi bekler, giriş onaylanınca bildirim gelir.', cip: `${ik('circle-check')}<b>08:41</b> giriş onaylandı` },
-  { yol: 'okul', okul: true, saat: '08:45', ne: 'Okul kapısında', ad: 'Günaydın!', zeky: 'karsilama', yazi: 'Okulun ve sınıfın duyuruları, randevular ve mesajlar. Yeni duyuru gelince bildirim alırsınız.' },
+  { yol: 'okul', bina: 'okul', giris: true, saat: '08:45', ne: 'Okul kapısında', ad: 'Günaydın!', zeky: 'karsilama', yazi: 'Okulun ve sınıfın duyuruları, randevular ve mesajlar. Yeni duyuru gelince bildirim alırsınız.' },
   { yol: 'gun', saat: '09:15', ikon: 'clipboard-check', ne: 'Sınıfta', ad: 'Yoklama', zeky: 'ogretmen', yazi: 'Öğretmen yoklamayı alır. Gelmeyen çocuğun velisine haber gider; veli bildirimden izin bildirebilir.', cip: `${ik('users')}<b>18/20</b> Lavanta okulda` },
   { yol: 'gun', saat: '10:00', ikon: 'trees', ne: 'Ormanda', ad: 'Orman okulu', zeky: 'orman', yazi: 'Orman günleri, yapılan çalışmalar ve kazanılan orman beceri rozetleri gelişim ekranına işlenir.' },
   { yol: 'gun', saat: '11:00', ikon: 'sprout', ne: 'Sınıfta', ad: 'Gelişim takibi', zeky: 'materyal', yazi: 'Montessori alanlarında alınan sunumlar ve aşamalar; değerler, İngilizce ve branş dersleri.' },
   { yol: 'gun', saat: '12:05', ikon: 'utensils', ne: 'Öğle yemeği', ad: 'Yemek, uyku, günlük', zeky: 'asci', yazi: 'Ne yedi, ne kadar uyudu, günü nasıl geçti. Ayın yemek listesi de günü gününe uygulamada.', cip: `${ik('soup')}<b>Hepsini</b> yedi` },
   { yol: 'gun', saat: '14:30', ikon: 'camera', ne: 'Gün boyu', ad: 'Galeri', zeky: 'kamera', yazi: 'Yalnız kendi çocuğunuzun fotoğrafları ve haftalık anı videoları. Fotoğraf izni olmayan çocuk yayınlanmaz.' },
   { yol: 'gun', saat: '15:30', ikon: 'calendar-clock', ne: 'Öğleden sonra', ad: 'Randevu', zeky: 'randevu', yazi: 'Öğretmen, rehberlik ya da yönetimle randevu; görüşmeden sonra notlar uygulamada.' },
-  { yol: 'gun', son: true, saat: '16:45', ikon: 'bell-ring', ne: 'Almaya gelirken', ad: 'Okul zili', zeky: 'zil', yazi: 'Zile dokunursunuz; sınıfa haber gider, çocuğunuz hazırlanır, teslim edilince bildirim gelir.', cip: `${ik('bell-ring')}<b>02:14</b> hazırlanıyor`, amber: true },
-  { yol: 'veli', saat: '20:30', ikon: 'headphones', ne: 'Akşam, anne ve babalar için', ad: 'EGP', zeky: 'podcast', yazi: 'Ebeveyn Geliştirme Programı: Kitap Kulübü, seminerler, blog yazıları ve podcast bölümleri.' },
-  { yol: 'veli', saat: 'Cuma 19:00', ikon: 'heart-handshake', ne: 'Hafta sonunda', ad: 'Haftayı değerlendirelim', zeky: 'degerlendirme', yazi: 'Kısa bir formla haftayı velinin gözünden görürüz; okul süreçlerini birlikte geliştiririz.' },
-  { yol: 'veli', saat: 'Ay sonu', ikon: 'wallet', ne: 'Ay sonunda', ad: 'Ödemeler ve belgeler', zeky: 'hesap', yazi: 'Hangi ayın ödendiği, ödeme bildirimi, sözleşme ve faturalar. Tutarlar siz açana kadar gizli.' }
+  { yol: 'gun', bina: 'okul', cikis: true, saat: '16:45', ne: 'Almaya gelince', ad: 'Okul zili ve teslim', zeky: 'zil', yazi: 'Zile dokunursunuz; sınıfa haber gider, çocuğunuz hazırlanır. Okul kapısında teslim edilince bildirim gelir.', cip: `${ik('bell-ring')}<b>02:14</b> hazırlanıyor`, amber: true },
+  { yol: 'veli', saat: '17:10', ikon: 'headphones', ne: 'Eve dönerken', ad: 'Yolda dinlemelik', zeky: 'podcast', yazi: 'Ebeveyn Geliştirme Programı: Çocuğu İzle ve Evde Montessori podcast bölümleri, blog yazıları ve Kitap Kulübü.', cip: `${ik('headphones')}<b>12 dk</b> yeni bölüm` },
+  { yol: 'veli', bina: 'ev', saat: '19:00', ne: 'Akşam, evde', ad: 'Günün özeti ve hafta', zeky: 'degerlendirme', yazi: 'Günlüğe ve galeriye birlikte bakarsınız. Cuma akşamı haftayı değerlendirme formu açılır; ödemeler ve belgeler de uygulamada.', cip: `${ik('heart-handshake')}<b>Cuma 19:00</b> form açıldı` }
 ];
-const YOL_ADI = { okul: 'OKUL YOLU', gun: 'OKULDA BİR GÜN', veli: 'EVDE, AKŞAM' };
-const YOL_RENK = { okul: ['#3A4A40', '#fff'], gun: ['#E7C98C', '#5A3E0E'], veli: ['#4E6B58', '#fff'] };
+const YOL_ADI = { okul: 'OKUL YOLU', gun: 'OKULDA BİR GÜN', veli: 'EVE DÖNÜŞ' };
+const YOL_RENK = { okul: ['#3A4A40', '#fff'], gun: ['#E7C98C', '#5A3E0E'], veli: ['#3A4A40', '#fff'] };
+const binaSvg = (b, cls = '') => `<svg class="${cls}" viewBox="0 0 280 230" aria-hidden="true">${BINA[b].svg()}</svg>`;
 
 function egriYolu(p) {
   if (!p.length) return '';
@@ -224,10 +240,10 @@ function egriYolu(p) {
 }
 function kivrim(p, genlik, yon = 1) {
   const s = [];
-  p.forEach((n, i) => { s.push(n); const m = p[i + 1]; if (m) { s.push({ x: (n.x + m.x) / 2 + genlik * yon * (Math.abs(m.y - n.y) > Math.abs(m.x - n.x) ? 1 : 0), y: (n.y + m.y) / 2 + genlik * yon * (Math.abs(m.x - n.x) >= Math.abs(m.y - n.y) ? 1 : 0) }); yon = -yon; } });
+  p.forEach((n, i) => { s.push(n); const m = p[i + 1]; if (m) { const yatay = Math.abs(m.x - n.x) >= Math.abs(m.y - n.y); s.push({ x: (n.x + m.x) / 2 + (yatay ? 0 : genlik * yon), y: (n.y + m.y) / 2 + (yatay ? genlik * yon : 0) }); yon = -yon; } });
   return s;
 }
-// Yolu üç renkli parça olarak çizer, arabanın izleyeceği örnek noktaları döner.
+// Yolu renkli parçalar olarak çizer, arabanın izleyeceği örnek noktaları döner.
 function yolCiz(svg, parcalar, genlik) {
   svg.textContent = '';
   const ornek = [];
@@ -246,7 +262,7 @@ function yolCiz(svg, parcalar, genlik) {
     const tp = document.createElementNS(SVG_NS, 'textPath'); tp.setAttribute('href', '#' + z.id); tp.setAttribute('startOffset', '60');
     const et = YOL_ADI[ad] + '   ·   ';
     tp.textContent = et.repeat(Math.max(1, Math.ceil(L / (et.length * 7.4))));
-    if (ad !== 'gun') { t.setAttribute('dy', '-11'); }
+    if (ad !== 'gun') t.setAttribute('dy', '-11');
     t.append(tp); svg.append(t);
     const n = Math.max(80, Math.round(L / 8));
     for (let i = 0; i <= n; i++) { const q = z.getPointAtLength(L * i / n); ornek.push({ x: q.x, y: q.y, yol: ad }); }
@@ -255,19 +271,23 @@ function yolCiz(svg, parcalar, genlik) {
 }
 
 // ── Araba / yürüyen ZEKY / puf ──
+// Yürüyen ZEKY'nin resmi sola bakıyor: sağa giderken aynalanır (--yon:-1).
 function aracKur(sahne, sag) {
   const a = document.createElement('img'); a.className = 'yol-arac araba gizli'; a.src = Z(sag ? 'araba-sag' : 'araba'); a.alt = ''; a.setAttribute('aria-hidden', 'true');
   const y = document.createElement('img'); y.className = 'yol-arac yuruyen gizli'; y.src = Z('yuruyen'); y.alt = ''; y.setAttribute('aria-hidden', 'true');
   const p = document.createElement('div'); p.className = 'puf'; p.innerHTML = '<span></span>'.repeat(6);
   sahne.append(p, y, a);
   let onceki = null, sayac = 0;
-  return function yerlestir(n, egim = 0, ileri = true) {
+  return function yerlestir(n, egim = 0, ileri = true, kapi = null) {
     const yuru = n.yol === 'gun';
     for (const e of [a, y]) { e.style.left = n.x + 'px'; e.style.top = n.y + 'px'; }
     a.style.setProperty('--egim', egim.toFixed(1) + 'deg');
     a.classList.toggle('gizli', yuru); y.classList.toggle('gizli', !yuru);
-    y.style.transform = `translate(-50%,-90%) scaleX(${ileri ? 1 : -1})`;
-    if (onceki !== null && onceki !== yuru) { p.style.left = n.x + 'px'; p.style.top = n.y + 'px'; p.classList.remove('pat'); void p.offsetWidth; p.classList.add('pat'); }
+    if (sag) y.style.setProperty('--yon', ileri ? -1 : 1);
+    if (onceki !== null && onceki !== yuru) {
+      const k = kapi || n;
+      p.style.left = k.x + 'px'; p.style.top = k.y + 'px'; p.classList.remove('pat'); void p.offsetWidth; p.classList.add('pat');
+    }
     if (yuru) { y.classList.add('yuruyor'); clearTimeout(sayac); sayac = setTimeout(() => y.classList.remove('yuruyor'), 260); }
     onceki = yuru;
   };
@@ -276,68 +296,72 @@ function aracKur(sahne, sag) {
 // ── YATAY ──
 function yatayKur() {
   const kap = $('#yatayKap'), pin = $('#yatayPin'), iz = $('#yatayIz'), svg = $('#yatayYol'), ilerleme = $('#yolIlerleme'), saat = $('#yolSaat b');
-  if (!kap) return () => {};
-  iz.insertAdjacentHTML('beforeend', DURAKLAR.map((d, i) => d.okul
-    ? `<div class="okul-y" data-i="${i}"><span class="okul-tabela">Okul</span><svg viewBox="0 0 280 230" aria-hidden="true">${OKUL_SVG}</svg></div><div class="durak-y" data-i="${i}" data-yol="${d.yol}" data-okul="1">${kartY(d)}</div>`
+  if (!kap) return {};
+  const kartY = (d) => `<div class="kart-y"><img src="${Z(d.zeky || 'araba-sag')}" alt="" loading="lazy"${d.zeky ? '' : ' style="object-fit:contain;height:70px;align-self:center"'}><div><p class="ne">${d.ne}</p><h3>${d.ad}</h3><p>${d.yazi}</p>${d.cip ? `<span class="cip-app${d.amber ? ' amber' : ''}">${d.cip}</span>` : ''}</div></div>`;
+  iz.insertAdjacentHTML('beforeend', DURAKLAR.map((d, i) => d.bina
+    ? `<div class="bina-y" data-i="${i}" data-bina="${d.bina}"><span class="okul-tabela">${BINA[d.bina].tabela}</span>${binaSvg(d.bina)}</div><div class="durak-y" data-i="${i}" data-yol="${d.yol}" data-bina="1">${kartY(d)}</div>`
     : `<div class="durak-y" data-i="${i}" data-yol="${d.yol}"><span class="nokta">${ik(d.ikon)}</span>${kartY(d)}</div>`).join(''));
   ilerleme.innerHTML = DURAKLAR.map((d, i) => `<button type="button" data-i="${i}" aria-label="${d.ad}" title="${d.ad}"><span>${d.ad}</span></button>`).join('');
   const arac = aracKur(iz, true);
   let ornek = [], olcu = {}, dekor = false;
 
-  function kartY(d) {
-    return `<div class="kart-y">${d.zeky ? `<img src="${Z(d.zeky)}" alt="" loading="lazy">` : `<img src="${Z('araba-sag')}" alt="" style="object-fit:contain;height:70px;align-self:center">`}<div><p class="ne">${d.ne}</p><h3>${d.ad}</h3><p>${d.yazi}</p>${d.cip ? `<span class="cip-app${d.amber ? ' amber' : ''}">${d.cip}</span>` : ''}</div></div>`;
-  }
-
   function ciz() {
     const vw = pin.clientWidth, H = pin.clientHeight;
-    const ara = Math.max(340, Math.min(440, vw * .36)), bas = vw * .5;
-    const yolY = Math.round(H * .74);
+    if (!vw) return;
+    const dar = vw < 700;
+    const kartW = Math.min(370, vw - 32);
+    const ara = dar ? kartW + 40 : Math.max(380, Math.min(440, vw * .36)), bas = vw * .5;
+    const yolY = Math.round(H * (dar ? .78 : .74));
     const W = bas + ara * (DURAKLAR.length - 1) + vw * .5 + 60;
     iz.style.width = W + 'px';
+    pin.style.setProperty('--kart-w', kartW + 'px');
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
     pin.style.background = `linear-gradient(180deg,#D9EEF6 0px,#EEF8F0 ${yolY - 90}px,#CDE6BA ${yolY - 90}px,#B6D99D ${H}px)`;
-    const noktalar = DURAKLAR.map((d, i) => ({ x: bas + ara * i, y: yolY + (d.okul ? 0 : (i % 2 ? 18 : -14)), d }));
-    noktalar[0].x = bas; // ilk durak ortada başlar
-    const okulN = noktalar.find(n => n.d.okul), sonN = noktalar.find(n => n.d.son);
+    const noktalar = DURAKLAR.map((d, i) => ({ x: bas + ara * i, y: yolY + (d.bina ? 0 : (i % 2 ? 18 : -14)), d }));
+    const giris = noktalar.find(n => n.d.giris), cikis = noktalar.find(n => n.d.cikis);
     const P = {
-      okul: [{ x: noktalar[0].x - vw * .5 - 40, y: yolY }, ...noktalar.filter(n => n.d.yol === 'okul')],
-      gun: [okulN, ...noktalar.filter(n => n.d.yol === 'gun')],
-      veli: [sonN, ...noktalar.filter(n => n.d.yol === 'veli'), { x: W + 40, y: yolY }]
+      okul: [{ x: -40, y: yolY }, ...noktalar.filter(n => n.d.yol === 'okul')],
+      gun: [giris, ...noktalar.filter(n => n.d.yol === 'gun')],
+      veli: [cikis, ...noktalar.filter(n => n.d.yol === 'veli'), { x: W + 40, y: yolY }]
     };
-    ornek = yolCiz(svg, [['okul', P.okul], ['gun', P.gun], ['veli', P.veli]], 26).sort((a, b) => a.x - b.x);
-    // Duraklar ve kartlar
+    ornek = yolCiz(svg, [['okul', P.okul], ['gun', P.gun], ['veli', P.veli]], dar ? 16 : 26).sort((a, b) => a.x - b.x);
     $$('.durak-y', iz).forEach(el => {
       const n = noktalar[+el.dataset.i];
-      el.style.left = n.x + 'px'; el.style.top = '0px'; el.style.height = H + 'px';
+      el.style.left = n.x + 'px'; el.style.height = H + 'px';
       const nokta = $('.nokta', el); if (nokta) nokta.style.top = (n.y - 28) + 'px';
       const kart = $('.kart-y', el);
-      const kh = kart.offsetHeight;
-      const alt = n.d.okul ? yolY - 250 : yolY - 140;
-      kart.style.top = Math.max(64, alt - kh) + 'px';
+      const alt = n.d.bina ? yolY - (n.d.bina === 'ev' ? 236 : 250) : yolY - (dar ? 128 : 140);
+      kart.style.top = Math.max(56, alt - kart.offsetHeight) + 'px';
     });
-    const okulEl = $('.okul-y', iz); if (okulEl) { okulEl.style.left = okulN.x + 'px'; okulEl.style.top = (yolY - 205) + 'px'; }
-    // Dekor (bulut, ağaç) bir kez
+    $$('.bina-y', iz).forEach(el => {
+      const n = noktalar[+el.dataset.i], b = BINA[el.dataset.bina];
+      el.style.left = n.x + 'px'; el.style.top = (yolY - b.kapi - 1) + 'px';
+    });
     if (!dekor) {
       dekor = true;
       for (let i = 0; i < DURAKLAR.length * 2; i++) {
-        const b = document.createElement('div'); b.className = 'bulut';
-        const w = 60 + (i * 37) % 70; Object.assign(b.style, { width: w + 'px', height: w * .32 + 'px', left: (i * ara * .55 + 90) + 'px', top: (20 + (i * 53) % 90) + 'px' });
-        iz.prepend(b);
+        const b = document.createElement('div'); b.className = 'bulut'; b.dataset.k = i; iz.prepend(b);
       }
       for (let i = 0; i < DURAKLAR.length * 3; i++) {
-        const a = document.createElement('div'); a.className = 'agac agac-d';
-        a.dataset.k = i; iz.prepend(a);
+        const a = document.createElement('div'); a.className = 'agac agac-d'; a.dataset.k = i; iz.prepend(a);
       }
     }
-    $$('.agac-d', iz).forEach(a => { const i = +a.dataset.k; const x = 60 + i * ara / 3 + ((i * 29) % 40); a.style.left = x + 'px'; a.style.top = (yolY - (i % 2 ? 150 : 128) - ((i * 13) % 12)) + 'px'; a.style.transform = `scale(${.7 + (i % 3) * .18})`; a.style.zIndex = 0; });
-    olcu = { vw, H, W, bas, ara, yolY, noktalar };
+    $$('.bulut', iz).forEach(b => { const i = +b.dataset.k, w = 60 + (i * 37) % 70; Object.assign(b.style, { width: w + 'px', height: w * .32 + 'px', left: (i * ara * .55 + 90) + 'px', top: (20 + (i * 53) % 90) + 'px' }); });
+    $$('.agac-d', iz).forEach(a => {
+      const i = +a.dataset.k, x = 60 + i * ara / 3 + ((i * 29) % 40);
+      // binaların önüne ağaç dikilmez
+      const yakin = noktalar.some(n => n.d.bina && Math.abs(n.x - x) < 170);
+      a.style.display = yakin ? 'none' : '';
+      a.style.left = x + 'px'; a.style.top = (yolY - (i % 2 ? 150 : 128) - ((i * 13) % 12)) + 'px'; a.style.transform = `scale(${.7 + (i % 3) * .18})`;
+    });
+    olcu = { vw, H, W, yolY, noktalar, giris, cikis };
     kap.style.height = (W - vw + H) + 'px';
     guncelle();
   }
 
   let sonX = 0;
   function guncelle() {
-    if (!olcu.W) return;
+    if (!olcu.W || !kap.offsetParent) return;
     const r = kap.getBoundingClientRect();
     const toplam = olcu.W - olcu.vw;
     const p = Math.min(1, Math.max(0, (UST - r.top) / Math.max(1, kap.offsetHeight - olcu.H)));
@@ -347,11 +371,11 @@ function yatayKur() {
     let j = ornek.findIndex(o => o.x >= x); if (j < 0) j = ornek.length - 1;
     const n = ornek[j], o1 = ornek[Math.max(0, j - 3)], o2 = ornek[Math.min(ornek.length - 1, j + 3)];
     const egim = Math.max(-10, Math.min(10, Math.atan2(o2.y - o1.y, o2.x - o1.x) * 180 / Math.PI));
-    arac({ x, y: n.y, yol: n.yol }, egim, x >= sonX);
+    const kapi = n.yol === 'gun' || x < olcu.cikis.x ? olcu.giris : olcu.cikis;
+    arac({ x, y: n.y, yol: n.yol }, egim, x >= sonX, kapi);
     sonX = x;
-    // Etkin durak
     let akt = 0; olcu.noktalar.forEach((m, i) => { if (Math.abs(m.x - x) < Math.abs(olcu.noktalar[akt].x - x)) akt = i; });
-    $$('.kart-y', iz).forEach((k, i) => k.classList.toggle('aktif', +k.parentElement.dataset.i === akt));
+    $$('.kart-y', iz).forEach(k => k.classList.toggle('aktif', +k.parentElement.dataset.i === akt));
     $$('button', ilerleme).forEach((b, i) => b.classList.toggle('gecti', i <= akt));
     saat.textContent = DURAKLAR[akt].saat;
   }
@@ -371,30 +395,30 @@ function dikeyKur() {
   const sahneEl = $('#dikeySahne'), svg = $('#dikeyYol');
   if (!sahneEl) return {};
   sahneEl.insertAdjacentHTML('beforeend', DURAKLAR.map((d, i) => {
-    const taraf = d.okul ? 'okul-d' : (i % 2 ? 'sag' : 'sol');
-    const nokta = d.okul ? `<div class="nokta okul"><svg viewBox="0 0 280 230" aria-hidden="true">${OKUL_SVG}</svg></div>` : `<div class="nokta">${ik(d.ikon)}</div>`;
+    const taraf = d.bina ? 'bina-d' : (i % 2 ? 'sag' : 'sol');
+    const nokta = d.bina ? `<div class="nokta bina" data-bina="${d.bina}">${binaSvg(d.bina)}</div>` : `<div class="nokta">${ik(d.ikon)}</div>`;
     return `<div class="durak-d ${taraf}" data-yol="${d.yol}" data-i="${i}">${nokta}<div class="icerik">${d.zeky ? `<img src="${Z(d.zeky)}" alt="" loading="lazy">` : ''}<div><p class="ne">${d.saat} · ${d.ne}</p><h3>${d.ad}</h3><p>${d.yazi}</p>${d.cip ? `<p style="margin-top:10px"><span class="cip-app${d.amber ? ' amber' : ''}">${d.cip}</span></p>` : ''}</div></div></div>`;
   }).join(''));
   const arac = aracKur(sahneEl, false);
-  let ornek = [];
+  let ornek = [], giris = null, cikis = null;
   const dar = () => matchMedia('(max-width: 900px)').matches;
   function merkez(el) {
     const s = sahneEl.getBoundingClientRect(), r = el.getBoundingClientRect();
-    return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height * (el.classList.contains('okul') ? .86 : .5) };
+    const b = el.dataset.bina;
+    return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height * (b ? BINA[b].kapi / 230 : .5) };
   }
   function ciz() {
     if (!sahneEl.offsetParent) return;
     svg.setAttribute('viewBox', `0 0 ${sahneEl.clientWidth} ${sahneEl.clientHeight}`);
     const n = $$('.durak-d', sahneEl).map(el => ({ ...merkez($('.nokta', el)), d: DURAKLAR[+el.dataset.i] }));
-    const okulN = n.find(m => m.d.okul), sonN = n.find(m => m.d.son);
+    giris = n.find(m => m.d.giris); cikis = n.find(m => m.d.cikis);
     ornek = yolCiz(svg, [
       ['okul', n.filter(m => m.d.yol === 'okul')],
-      ['gun', [okulN, ...n.filter(m => m.d.yol === 'gun')]],
-      ['veli', [sonN, ...n.filter(m => m.d.yol === 'veli')]]
+      ['gun', [giris, ...n.filter(m => m.d.yol === 'gun')]],
+      ['veli', [cikis, ...n.filter(m => m.d.yol === 'veli')]]
     ], dar() ? 10 : 56);
     guncelle();
   }
-  let sonY = 0;
   function guncelle() {
     if (!ornek.length || !sahneEl.offsetParent) return;
     const s = sahneEl.getBoundingClientRect();
@@ -405,11 +429,76 @@ function dikeyKur() {
     const dy = o2.y - o1.y;
     const egim = dy > 0 ? Math.max(-12, Math.min(12, -Math.atan2(o2.x - o1.x, dy) * 90 / Math.PI)) : 0;
     const yarim = dar() ? 44 : 90;
-    arac({ x: Math.max(h.x, yarim), y: h.y, yol: h.yol }, egim, true);
-    sonY = h.y;
+    const kapi = h.yol === 'gun' || h.y < cikis.y ? giris : cikis;
+    arac({ x: Math.max(h.x, yarim), y: h.y, yol: h.yol }, egim, true, kapi);
   }
   return { ciz, guncelle };
 }
+
+// ── Giriş: yukarı süzülüp kaybolan özellik baloncukları ──
+const BALONCUK = [
+  ['bell-ring', '#F9E5A0', '#8A6300', 'Zil çalındı', 'Ada hazırlanıyor · 02:14'],
+  ['car', '#DCFCE7', '#15803D', 'Okul Yolu · 20 dk', 'trafik akıcı'],
+  ['clipboard-check', '#C5E1B5', '#2D7A2D', 'Yoklama alındı', 'Ada bugün okulda'],
+  ['images', '#F4C2C2', '#C44569', 'Galeriye 12 fotoğraf', "Neşe Ormanı'ndan"],
+  ['utensils', '#FFD4A8', '#C77E20', 'Öğle yemeği', 'Hepsini yedi'],
+  ['message-circle', '#B8D4E8', '#2E5C8A', 'Merve Öğretmen', 'Yeni mesajınız var'],
+  ['sprout', '#C5E1B5', '#2D7A2D', 'Yeni kazanım', 'Pratik yaşam: su dökme'],
+  ['headphones', '#D4C4E8', '#6B4FB6', 'Yeni podcast bölümü', 'Çocuğu İzle · 12 dk'],
+  ['calendar-clock', '#B8D4E8', '#2E5C8A', 'Randevu onaylandı', 'Perşembe 15:30'],
+  ['megaphone', '#F4C2C2', '#C44569', 'Yeni duyuru', 'Yeni yıl şenliği · 31 Aralık'],
+  ['cloud-rain', '#DCEBF7', '#2E5C8A', 'Yarın yağmur var', 'Yağmurluk ve yedek çorap'],
+  ['heart-handshake', '#F9E5A0', '#8A6300', 'Haftayı değerlendirelim', 'Form açıldı · Cuma 19:00'],
+  ['wallet', '#C5E1B5', '#2D7A2D', 'Ödeme bildiriminiz alındı', 'Aralık']
+];
+function baloncukKur() {
+  const sahne = $('.giris-sahne'); if (!sahne) return;
+  const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const yap = (b, ek = '') => `<i style="background:${b[1]};color:${b[2]}">${ik(b[0])}</i><span><b>${b[3]}</b>${b[4]}</span>`;
+  if (az) { // hareketsiz: iki sabit baloncuk
+    [[0, 'left:0;top:40px'], [1, 'right:0;top:200px']].forEach(([i, st]) => { const e = document.createElement('div'); e.className = 'baloncuk sabit'; e.style.cssText = st; e.innerHTML = yap(BALONCUK[i]); sahne.append(e); });
+    window.lucide?.createIcons(); return;
+  }
+  let i = 0, taraf = 0;
+  const cikar = () => {
+    if (document.hidden) return;
+    const w = sahne.clientWidth, dar = w < 560;
+    const b = BALONCUK[i++ % BALONCUK.length];
+    const e = document.createElement('div'); e.className = 'baloncuk';
+    e.innerHTML = yap(b);
+    const sol = taraf++ % 2 === 0;
+    const alanSol = dar ? [0, w * .2] : [0, Math.max(10, w * .5 - 330)];
+    const alanSag = dar ? [w * .3, w * .45] : [Math.min(w - 240, w * .5 + 110), Math.max(w * .5 + 110, w - 230)];
+    const [a, z] = sol ? alanSol : alanSag;
+    e.style.left = (a + Math.random() * Math.max(0, z - a)) + 'px';
+    e.style.bottom = (dar ? 120 : 150) + Math.random() * 70 + 'px';
+    sahne.append(e);
+    window.lucide?.createIcons();
+    e.addEventListener('animationend', () => e.remove());
+  };
+  cikar(); setTimeout(cikar, 900);
+  setInterval(cikar, 1900);
+}
+
+// ── Demo: telefonda gör (yatay/dikey kararı için) ──
+function mobilOnizlemeKur() {
+  const dugme = $('#mobilGor'), kap = $('#mobilKap');
+  if (!dugme || !kap) return;
+  if (self !== top && new URLSearchParams(location.search).has('mobil')) { document.documentElement.classList.add('mobil-ic'); return; }
+  const cerceve = $('iframe', kap);
+  const ac = (mod) => {
+    cerceve.src = 'index.html?mobil=' + mod + '&t=' + Date.now();
+    kap.hidden = false; document.body.style.overflow = 'hidden';
+    $$('#mobilKap [data-mod]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mod === mod));
+  };
+  dugme.addEventListener('click', () => ac(bolumMod()));
+  kap.addEventListener('click', e => {
+    const m = e.target.closest('[data-mod]'); if (m) { ac(m.dataset.mod); return; }
+    if (e.target.closest('[data-kapat]') || e.target === kap) { kap.hidden = true; cerceve.src = 'about:blank'; document.body.style.overflow = ''; }
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !kap.hidden) kap.querySelector('[data-kapat]').click(); });
+}
+let bolumMod = () => 'yatay';
 
 // ── Kurulum ──
 function ekranlariKur() {
@@ -438,18 +527,24 @@ function baslat() {
   ekranlariKur();
   const bolum = $('#okul-yolu');
   const Y = yatayKur(), D = dikeyKur();
+  baloncukKur();
+  mobilOnizlemeKur();
   window.lucide?.createIcons();
   const dar = () => matchMedia('(max-width: 900px)').matches;
-  let tercih = 'yatay';
-  try { tercih = localStorage.getItem('zeky-yol-mod') || 'yatay'; } catch (_) { }
+  // Yön: önizlemeden gelen ?mobil=yatay|dikey, yoksa son seçim, yoksa masaüstünde yatay, telefonda dikey
+  const q = new URLSearchParams(location.search).get('mobil');
+  let tercih = q === 'yatay' || q === 'dikey' ? q : null;
+  if (!tercih) { try { tercih = localStorage.getItem('zeky-yol-mod'); } catch (_) { } }
+  const mod = () => tercih || (dar() ? 'dikey' : 'yatay');
+  bolumMod = mod;
   const modUygula = () => {
-    const mod = dar() ? 'dikey' : tercih;
-    bolum.dataset.mod = mod;
-    $$('#modSec button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mod === mod));
-    requestAnimationFrame(() => (mod === 'yatay' ? Y.ciz : D.ciz)?.());
+    const m = mod();
+    bolum.dataset.mod = m;
+    $$('#modSec button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mod === m));
+    requestAnimationFrame(() => (m === 'yatay' ? Y.ciz : D.ciz)?.());
   };
   $('#modSec').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b || dar()) return;
+    const b = e.target.closest('button'); if (!b) return;
     tercih = b.dataset.mod; try { localStorage.setItem('zeky-yol-mod', tercih); } catch (_) { }
     modUygula();
   });

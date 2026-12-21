@@ -65,8 +65,6 @@
     </div>
     <div class="giris-sahne">
       <img class="giris-zeky" src="img/zeky/karsilama.webp" alt="ZEKY kollarını açmış, karşılıyor" width="419" height="720">
-      <div class="giris-cip c1"><i class="cip-sari" style="background:#F9E5A0;color:#8A6300"><span data-lucide="bell-ring"></span></i><span><b>Zil çalındı</b>Ada hazırlanıyor · 02:14</span></div>
-      <div class="giris-cip c2"><i style="background:#DCFCE7;color:#15803D"><span data-lucide="car"></span></i><span><b>Okul Yolu · 20 dk</b>trafik akıcı</span></div>
       <div id="girisTel"></div>
     </div>
   </div>
@@ -97,7 +95,8 @@
         <button type="button" data-mod="yatay" aria-pressed="true"><i data-lucide="move-horizontal"></i>Yatay</button>
         <button type="button" data-mod="dikey" aria-pressed="false"><i data-lucide="move-vertical"></i>Dikey</button>
       </div>
-      <p class="mod-sec-not">Demo seçimi · telefonda yol dikey görünür</p>
+      <button type="button" class="dugme dugme-acik mobil-dugme" id="mobilGor"><i data-lucide="smartphone"></i>Telefonda gör</button>
+      <p class="mod-sec-not">Demo için · canlıda seçilen yön kalır</p>
     </div>
   </div>
 
@@ -184,6 +183,15 @@
   <div class="alt-bilgi"><div class="ic"><span>© 2026 ZEKY – Okul Yönetim Sistemi. Geliştiren: Emrah Bay, Tuzla / İstanbul.</span><span><a href="gizlilik.html">Gizlilik ve KVKK</a> · <a href="hesap-silme.html">Hesap silme</a></span></div></div>
 </footer>
 
+<div class="mobil-kap" id="mobilKap" hidden role="dialog" aria-modal="true" aria-label="Telefonda önizleme">
+  <div class="mobil-cerceve"><iframe title="Sitenin telefondaki görünümü" src="about:blank"></iframe></div>
+  <div class="mobil-yan">
+    <h3>Telefonda okul yolu</h3>
+    <p>Telefonun içinde aşağı kaydırın. Yönü değiştirip iki hâli karşılaştırabilirsiniz.</p>
+    <div class="mod-sec" role="group" aria-label="Telefonda yolun yönü"><button type="button" data-mod="yatay" aria-pressed="false"><i data-lucide="move-horizontal"></i>Yatay</button><button type="button" data-mod="dikey" aria-pressed="false"><i data-lucide="move-vertical"></i>Dikey</button></div>
+    <button type="button" class="dugme dugme-acik" data-kapat><i data-lucide="x"></i>Kapat</button>
+  </div>
+</div>
 <template id="okulSvg"><svg viewBox="0 0 280 230">
 
 <ellipse cx="140" cy="222" rx="128" ry="7" fill="rgba(23,38,29,.10)"/>

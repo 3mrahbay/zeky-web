@@ -464,7 +464,7 @@ function baloncukKur() {
   let i = 0, taraf = 0;
   const cikar = () => {
     if (document.hidden) return;
-    const w = sahne.clientWidth, dar = w < 560;
+    const w = sahne.clientWidth, dar = matchMedia('(max-width: 560px)').matches;
     const b = BALONCUK[i++ % BALONCUK.length];
     const e = document.createElement('div'); e.className = 'baloncuk';
     e.innerHTML = yap(b);
@@ -488,7 +488,7 @@ function baloncukKur() {
     window.lucide?.createIcons();
     e.addEventListener('animationend', () => e.remove());
   };
-  const dar0 = sahne.clientWidth < 560;
+  const dar0 = matchMedia('(max-width: 560px)').matches;
   cikar(); if (!dar0) setTimeout(cikar, 900);
   setInterval(cikar, dar0 ? 3300 : 1900);
 }

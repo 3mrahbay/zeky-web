@@ -48,23 +48,23 @@ h2{font-size:clamp(2rem,4.2vw,3rem)}
 .giris-metin{padding-bottom:clamp(40px,7vw,96px)}
 .giris .alt{font-size:1.2rem}
 .magaza{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.magaza a,.magaza span{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:8px 18px 8px 14px;border-radius:14px;background:#0F1A14;color:#fff;text-decoration:none;line-height:1.1}
+.magaza>a,.magaza>span{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:8px 18px 8px 14px;border-radius:14px;background:#0F1A14;color:#fff;text-decoration:none;line-height:1.1}
 .magaza small{display:block;font-size:.72rem;opacity:.8}
 .magaza b{font-size:1.05rem}
 .magaza svg{width:26px;height:26px}
-.magaza span{background:#fff;color:var(--baslik);box-shadow:inset 0 0 0 2px var(--cizgi)}
+.magaza>span{background:#fff;color:var(--baslik);box-shadow:inset 0 0 0 2px var(--cizgi)}
 .giris-ek{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--soluk);font-size:.95rem}
 .giris-ek span{display:inline-flex;align-items:center;gap:6px}
 .giris-ek svg{width:18px;height:18px;color:var(--yaprak)}
 .giris-sahne{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:600px}
 .giris-sahne .tel{position:relative;z-index:2;margin-bottom:-90px}
-.giris-zeky{position:absolute;z-index:3;left:max(0px,calc(50% - 300px));bottom:40px;width:170px;filter:drop-shadow(0 14px 14px rgba(8,68,42,.18));animation:suzul 4s ease-in-out infinite}
+.giris-zeky{position:absolute;z-index:3;left:max(0px,calc(50% - 330px));bottom:40px;width:170px;filter:drop-shadow(0 14px 14px rgba(8,68,42,.18));animation:suzul 4s ease-in-out infinite}
 .giris-cip{position:absolute;z-index:3;right:max(0px,calc(50% - 300px));background:#fff;border-radius:16px;padding:10px 14px;box-shadow:var(--golge);display:flex;gap:10px;align-items:center;font-size:.86rem;line-height:1.3;max-width:220px}
 .giris-cip b{display:block;color:var(--baslik)}
 .giris-cip i{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center}
 .giris-cip svg{width:19px;height:19px}
 .giris-cip.c1{top:70px;animation:suzul 5s ease-in-out infinite}
-.giris-cip.c2{top:250px;animation:suzul 5.6s ease-in-out .8s infinite}
+.giris-cip.c2{right:auto;left:max(0px,calc(50% - 350px));bottom:350px;animation:suzul 5.6s ease-in-out .8s infinite}
 @keyframes suzul{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media(max-width:900px){
   .giris .ic{grid-template-columns:minmax(0,1fr)}

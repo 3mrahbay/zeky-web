@@ -330,7 +330,7 @@ function yatayKur() {
       el.style.left = n.x + 'px'; el.style.height = H + 'px';
       const nokta = $('.nokta', el); if (nokta) nokta.style.top = (n.y - 28) + 'px';
       const kart = $('.kart-y', el);
-      const alt = n.d.bina ? yolY - (n.d.bina === 'ev' ? 236 : 250) : yolY - (dar ? 128 : 140);
+      const alt = n.d.bina ? yolY - (n.d.bina === 'ev' ? 272 : 252) : yolY - (dar ? 128 : 140);
       kart.style.top = Math.max(56, alt - kart.offsetHeight) + 'px';
     });
     $$('.bina-y', iz).forEach(el => {
@@ -467,10 +467,12 @@ function baloncukKur() {
     const e = document.createElement('div'); e.className = 'baloncuk';
     e.innerHTML = yap(b);
     const sol = taraf++ % 2 === 0;
-    const alanSol = dar ? [0, w * .2] : [0, Math.max(10, w * .5 - 330)];
-    const alanSag = dar ? [w * .3, w * .45] : [Math.min(w - 240, w * .5 + 110), Math.max(w * .5 + 110, w - 230)];
+    // Sol: ZEKY'nin üstü, sağ: telefonun sağ kenarı. Baloncuk sahneden taşmaz.
+    const bw = dar ? 195 : 235;
+    const alanSol = dar ? [0, w * .15] : [Math.max(0, w * .5 - 350), Math.max(0, w * .5 - 230)];
+    const alanSag = dar ? [w - bw - w * .15, w - bw] : [w * .5 + 60, w - bw];
     const [a, z] = sol ? alanSol : alanSag;
-    e.style.left = (a + Math.random() * Math.max(0, z - a)) + 'px';
+    e.style.left = Math.min(w - bw, a + Math.random() * Math.max(0, z - a)) + 'px';
     e.style.bottom = (dar ? 120 : 150) + Math.random() * 70 + 'px';
     sahne.append(e);
     window.lucide?.createIcons();

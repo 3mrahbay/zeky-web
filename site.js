@@ -283,7 +283,8 @@ function aracKur(sahne, sag) {
     for (const e of [a, y]) { e.style.left = n.x + 'px'; e.style.top = n.y + 'px'; }
     a.style.setProperty('--egim', egim.toFixed(1) + 'deg');
     a.classList.toggle('gizli', yuru); y.classList.toggle('gizli', !yuru);
-    if (sag) y.style.setProperty('--yon', ileri ? -1 : 1);
+    // araba-sag sağa, yürüyen ZEKY sola bakıyor: ikisi de gidilen yöne çevrilir
+    if (sag) { a.style.setProperty('--yon', ileri ? 1 : -1); y.style.setProperty('--yon', ileri ? -1 : 1); }
     if (onceki !== null && onceki !== yuru) {
       const k = kapi || n;
       p.style.left = k.x + 'px'; p.style.top = k.y + 'px'; p.classList.remove('pat'); void p.offsetWidth; p.classList.add('pat');
@@ -359,7 +360,7 @@ function yatayKur() {
     guncelle();
   }
 
-  let sonX = 0;
+  let sonX = null, ileri = true;
   function guncelle() {
     if (!olcu.W || !kap.offsetParent) return;
     const r = kap.getBoundingClientRect();
@@ -372,7 +373,8 @@ function yatayKur() {
     const n = ornek[j], o1 = ornek[Math.max(0, j - 3)], o2 = ornek[Math.min(ornek.length - 1, j + 3)];
     const egim = Math.max(-10, Math.min(10, Math.atan2(o2.y - o1.y, o2.x - o1.x) * 180 / Math.PI));
     const kapi = n.yol === 'gun' || x < olcu.cikis.x ? olcu.giris : olcu.cikis;
-    arac({ x, y: n.y, yol: n.yol }, egim, x >= sonX, kapi);
+    if (sonX !== null && Math.abs(x - sonX) > .5) ileri = x > sonX;
+    arac({ x, y: n.y, yol: n.yol }, egim, ileri, kapi);
     sonX = x;
     let akt = 0; olcu.noktalar.forEach((m, i) => { if (Math.abs(m.x - x) < Math.abs(olcu.noktalar[akt].x - x)) akt = i; });
     $$('.kart-y', iz).forEach(k => k.classList.toggle('aktif', +k.parentElement.dataset.i === akt));
@@ -468,39 +470,38 @@ function baloncukKur() {
     e.innerHTML = yap(b);
     const sol = taraf++ % 2 === 0;
     // Sol: ZEKY'nin üstü, sağ: telefonun sağ kenarı. Baloncuk sahneden taşmaz.
-    const bw = dar ? 195 : 235;
-    const alanSol = dar ? [0, w * .15] : [Math.max(0, w * .5 - 350), Math.max(0, w * .5 - 230)];
-    const alanSag = dar ? [w - bw - w * .15, w - bw] : [w * .5 + 60, w - bw];
-    const [a, z] = sol ? alanSol : alanSag;
-    e.style.left = Math.min(w - bw, a + Math.random() * Math.max(0, z - a)) + 'px';
-    e.style.bottom = (dar ? 120 : 150) + Math.random() * 70 + 'px';
+    const bw = dar ? 200 : 235;
+    if (dar) { // telefonda: tek baloncuk, telefonun sağ üstünde, sırayla
+      e.style.left = (sol ? w - bw - 18 : w - bw - 4) + 'px';
+      e.style.bottom = '300px';
+    } else {
+      const alanSol = [Math.max(0, w * .5 - 350), Math.max(0, w * .5 - 230)];
+      const alanSag = [w * .5 + 60, w - bw];
+      const [a, z] = sol ? alanSol : alanSag;
+      e.style.left = Math.min(w - bw, a + Math.random() * Math.max(0, z - a)) + 'px';
+      e.style.bottom = 150 + Math.random() * 70 + 'px';
+    }
     sahne.append(e);
     window.lucide?.createIcons();
     e.addEventListener('animationend', () => e.remove());
   };
-  cikar(); setTimeout(cikar, 900);
-  setInterval(cikar, 1900);
+  const dar0 = sahne.clientWidth < 560;
+  cikar(); if (!dar0) setTimeout(cikar, 900);
+  setInterval(cikar, dar0 ? 3300 : 1900);
 }
 
-// ── Demo: telefonda gör (yatay/dikey kararı için) ──
+// ── Demo: telefonda gör (canlıya alırken kaldırılacak) ──
 function mobilOnizlemeKur() {
   const dugme = $('#mobilGor'), kap = $('#mobilKap');
   if (!dugme || !kap) return;
   if (self !== top && new URLSearchParams(location.search).has('mobil')) { document.documentElement.classList.add('mobil-ic'); return; }
   const cerceve = $('iframe', kap);
-  const ac = (mod) => {
-    cerceve.src = 'index.html?mobil=' + mod + '&t=' + Date.now();
-    kap.hidden = false; document.body.style.overflow = 'hidden';
-    $$('#mobilKap [data-mod]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mod === mod));
-  };
-  dugme.addEventListener('click', () => ac(bolumMod()));
-  kap.addEventListener('click', e => {
-    const m = e.target.closest('[data-mod]'); if (m) { ac(m.dataset.mod); return; }
-    if (e.target.closest('[data-kapat]') || e.target === kap) { kap.hidden = true; cerceve.src = 'about:blank'; document.body.style.overflow = ''; }
-  });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !kap.hidden) kap.querySelector('[data-kapat]').click(); });
+  const kapat = () => { kap.hidden = true; cerceve.src = 'about:blank'; document.body.style.overflow = ''; };
+  dugme.addEventListener('click', () => { cerceve.src = 'index.html?mobil=1&t=' + Date.now(); kap.hidden = false; document.body.style.overflow = 'hidden'; });
+  kap.addEventListener('click', e => { if (e.target.closest('[data-kapat]') || e.target === kap) kapat(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !kap.hidden) kapat(); });
 }
-let bolumMod = () => 'yatay';
+
 
 // ── Kurulum ──
 function ekranlariKur() {
@@ -533,23 +534,13 @@ function baslat() {
   mobilOnizlemeKur();
   window.lucide?.createIcons();
   const dar = () => matchMedia('(max-width: 900px)').matches;
-  // Yön: önizlemeden gelen ?mobil=yatay|dikey, yoksa son seçim, yoksa masaüstünde yatay, telefonda dikey
-  const q = new URLSearchParams(location.search).get('mobil');
-  let tercih = q === 'yatay' || q === 'dikey' ? q : null;
-  if (!tercih) { try { tercih = localStorage.getItem('zeky-yol-mod'); } catch (_) { } }
-  const mod = () => tercih || (dar() ? 'dikey' : 'yatay');
-  bolumMod = mod;
+  // Yön: geniş ekranda yatay, telefonda (900px altı) dikey
+  const mod = () => (dar() ? 'dikey' : 'yatay');
   const modUygula = () => {
     const m = mod();
     bolum.dataset.mod = m;
-    $$('#modSec button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mod === m));
     requestAnimationFrame(() => (m === 'yatay' ? Y.ciz : D.ciz)?.());
   };
-  $('#modSec').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    tercih = b.dataset.mod; try { localStorage.setItem('zeky-yol-mod', tercih); } catch (_) { }
-    modUygula();
-  });
   modUygula();
   let bekle = false;
   addEventListener('scroll', () => {

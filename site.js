@@ -493,19 +493,6 @@ function baloncukKur() {
   setInterval(cikar, dar0 ? 3300 : 1900);
 }
 
-// ── Demo: telefonda gör (canlıya alırken kaldırılacak) ──
-function mobilOnizlemeKur() {
-  const dugme = $('#mobilGor'), kap = $('#mobilKap');
-  if (!dugme || !kap) return;
-  if (self !== top && new URLSearchParams(location.search).has('mobil')) { document.documentElement.classList.add('mobil-ic'); return; }
-  const cerceve = $('iframe', kap);
-  const kapat = () => { kap.hidden = true; cerceve.src = 'about:blank'; document.body.style.overflow = ''; };
-  dugme.addEventListener('click', () => { cerceve.src = 'index.html?mobil=1&t=' + Date.now(); kap.hidden = false; document.body.style.overflow = 'hidden'; });
-  kap.addEventListener('click', e => { if (e.target.closest('[data-kapat]') || e.target === kap) kapat(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !kap.hidden) kapat(); });
-}
-
-
 // ── Kurulum ──
 function ekranlariKur() {
   const galeri = $('#galeri'), sek = $('#sekmeler');
@@ -534,7 +521,6 @@ function baslat() {
   const bolum = $('#okul-yolu');
   const Y = yatayKur(), D = dikeyKur();
   baloncukKur();
-  mobilOnizlemeKur();
   window.lucide?.createIcons();
   const dar = () => matchMedia('(max-width: 900px)').matches;
   // Yön: geniş ekranda yatay, telefonda (900px altı) dikey

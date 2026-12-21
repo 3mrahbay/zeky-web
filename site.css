@@ -456,19 +456,6 @@ h2{font-size:clamp(2rem,4.2vw,3rem)}
   .bina-y{width:220px}.bina-y svg{width:220px}
 }
 
-/* Demo: telefonda gör */
-.mobil-dugme{justify-content:center}
-.mobil-kap{position:fixed;inset:0;z-index:100;background:rgba(7,61,37,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;gap:28px;padding:16px}
-.mobil-kap[hidden]{display:none}
-.mobil-cerceve{width:min(406px,92vw);height:min(840px,calc(100vh - 32px));background:#10241A;border-radius:46px;padding:12px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);flex:none}
-.mobil-cerceve iframe{width:100%;height:100%;border:0;border-radius:36px;background:#fff;display:block}
-.mobil-yan{display:flex;flex-direction:column;gap:12px;color:#fff;max-width:240px}
-.mobil-yan h3{color:#fff;font-size:1.5rem}
-.mobil-yan p{margin:0;font-size:.95rem;color:#D8EBDD}
-.mobil-yan .mod-sec{align-self:flex-start}
-.mobil-yan .dugme-acik{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
-@media(max-width:760px){.mobil-yan{position:absolute;left:16px;right:16px;bottom:12px;max-width:none;flex-direction:row;flex-wrap:wrap;align-items:center}.mobil-yan h3,.mobil-yan p{display:none}.mobil-cerceve{height:calc(100vh - 110px);margin-bottom:70px}}
-html.mobil-ic .mobil-dugme,html.mobil-ic .mod-sec-not{display:none}
 
 /* Telefonda ilk ekran: sade */
 @media(max-width:560px){
@@ -483,6 +470,5 @@ html.mobil-ic .mobil-dugme,html.mobil-ic .mod-sec-not{display:none}
   .giris-sahne{min-height:440px;margin-top:14px}
   .giris-sahne .tel{margin-bottom:-150px}
   .baloncuk.bildirim{max-width:none;animation:bildirim 3.2s ease forwards;border-radius:18px;box-shadow:0 14px 30px -12px rgba(8,68,42,.45)}
-  .yol-bas>div:last-child{display:none}
 }
 @keyframes bildirim{0%{opacity:0;transform:translateY(-14px) scale(.96)}12%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}

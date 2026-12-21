@@ -109,7 +109,7 @@ const EKRANLAR = [
         <div class="yazi"><small>PODCAST · 12 DK</small><b>Kelime sayısı değil, karşılıklı konuşma</b><div class="dug"><span>${ik('heart')} Beğen</span><span>${ik('bookmark')} Kaydet</span><span>${ik('share-2')} Paylaş</span></div></div></div>
       <div class="a-baslik">Blog yazıları <a>Tümü</a></div>
       <div class="kucuk-sira">${[['#CFE7BD', 'Banyoda bağımsızlık', 'Evde Montessori'], ['#F7E1C7', '1–3 yaşta kitap seçmek', 'Tuzla Kreş'], ['#DCEBF7', 'Yeni yıl oyuncakları', 'Montessori Okulu']].map(([r, b, s], i) => `<div><div class="r">${sahne(i + 5)}</div><b>${b}</b><span>${s}</span></div>`).join('')}</div>
-      <div class="a-baslik">Kitap Kulübü</div>`,
+      `,
       { aktif: '', ek: `<div class="calar"><span class="k"></span><div style="flex:1;min-width:0"><b>Çocuğu İzle Podcast</b><span>4:12 / 12:30</span><div class="ilerleme"><i style="width:34%"></i></div></div><span class="p">${ik('pause')}</span></div>` }) },
   { rol: 'veli', ad: 'Mesajlar', zeky: 'mesaj', yazi: 'Öğretmenle uygulama içinde yazışma; telefon numarası paylaşılmaz. Fotoğraf ve sesli not gönderilebilir.',
     html: () => telefon(`
@@ -162,7 +162,7 @@ const EKRANLAR = [
       <div class="form-s"><b>Kazanım</b>
         ${[['Doğadaki nesneleri büyüklüğüne göre sıralar', 1], ['Ormanda güvenlik kurallarına uyar', 1], ['Arkadaşıyla iş birliği yapar', 0]].map(([k, o]) => `<div style="display:flex;gap:7px;align-items:center;font-size:10.5px;margin:5px 0"><span style="width:16px;height:16px;border-radius:5px;display:grid;place-items:center;${o ? 'background:#2D5E3E;color:#fff' : 'border:1.5px solid #C9D3CC'}">${o ? '✓' : ''}</span>${k}</div>`).join('')}</div>
       <div class="form-s"><b>Fotoğraf</b><div class="foto-ekle"><div>${sahne(2)}</div><div>${sahne(5)}</div><div class="ekle">${ik('camera')}</div></div></div>`,
-      { tam: true, ek: `<div class="alt-dug">Kaydet ve günlüğe ekle</div>` }) },
+      { tam: true, ek: `<img class="zeky-kose" style="bottom:58px" src="${Z('orman')}" alt=""><div class="alt-dug">Kaydet ve günlüğe ekle</div>` }) },
   { rol: 'yonetim', ad: 'Yönetim özeti', zeky: 'yonetici', yazi: 'Okulda kaç çocuk var, kim gelmedi, onay bekleyen ne var: izin, ödeme bildirimi, fotoğraf ve diğer talepler bir arada.',
     html: () => telefon(`
       <div class="a-ust" style="margin-top:2px">${av('Okul Müdürü', 4)}<div><small style="font-size:10px">Bugün, 21 Aralık</small><b style="color:#2D2D2D">Yönetim</b></div><span class="sag">${ik('bell')}<i></i></span></div>

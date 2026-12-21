@@ -73,6 +73,7 @@ h2{font-size:clamp(2rem,4.2vw,3rem)}
   .giris-zeky{width:120px;left:0;bottom:60px}
   .giris-cip{right:0}.giris-cip.c2{display:none}
 }
+@media(max-width:560px){.giris-zeky{display:none}.giris-sahne .tel{--o:.98!important}.giris-cip.c1{top:20px}}
 
 /* ── Yenilikler şeridi ── */
 .yeni{background:var(--orman);color:#EAF5EC;padding:34px 0}
@@ -108,18 +109,18 @@ h2{font-size:clamp(2rem,4.2vw,3rem)}
 .agac{position:absolute;width:44px;height:70px}
 .agac::before{content:"";position:absolute;left:19px;bottom:0;width:6px;height:22px;background:#7A5A3A;border-radius:3px}
 .agac::after{content:"";position:absolute;left:0;bottom:16px;width:44px;height:54px;border-radius:50% 50% 46% 46%;background:#5FA84B;box-shadow:inset -8px -6px 0 rgba(0,0,0,.08)}
-.durak-y{position:absolute;width:300px;transform:translateX(-50%)}
+.durak-y{position:absolute;width:370px;transform:translateX(-50%)}
 .durak-y .nokta{position:absolute;left:50%;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:#fff;border:4px solid var(--orman);color:var(--orman);display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(23,38,29,.45);z-index:2}
 .durak-y .nokta svg{width:24px;height:24px}
 .durak-y[data-yol=gun] .nokta{border-color:#B8883A;color:#8A5E12}
 .durak-y[data-yol=veli] .nokta{border-color:#4E8F5E;color:#2F6B45}
-.kart-y{position:absolute;left:0;right:0;background:#fff;border-radius:20px;padding:14px 16px 16px;box-shadow:var(--golge);display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start;opacity:.35;transform:scale(.94);transition:opacity .35s,transform .35s}
+.kart-y{position:absolute;left:0;right:0;background:#fff;border-radius:22px;padding:16px 18px 18px;box-shadow:var(--golge);display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:start;opacity:.35;transform:scale(.94);transition:opacity .35s,transform .35s}
 .kart-y.aktif{opacity:1;transform:none}
-.kart-y img{width:76px;height:118px;object-fit:contain;object-position:bottom}
+.kart-y img{width:92px;height:150px;object-fit:contain;object-position:bottom}
 .kart-y .ne{margin:0;font-size:.78rem;font-weight:700;color:var(--yaprak)}
 .durak-y[data-yol=gun] .ne{color:#8A5E12}
-.kart-y h3{font-size:1.3rem;margin:2px 0 4px}
-.kart-y p{margin:0;font-size:.9rem;line-height:1.45;color:#3E4B42}
+.kart-y h3{font-size:1.55rem;margin:2px 0 4px}
+.kart-y p{margin:0;font-size:.97rem;line-height:1.45;color:#3E4B42}
 .kart-y .cip-app{margin-top:8px}
 .okul-y{position:absolute;width:280px;transform:translateX(-50%)}
 .okul-y svg{width:100%;height:auto;filter:drop-shadow(0 12px 14px rgba(23,38,29,.18))}
